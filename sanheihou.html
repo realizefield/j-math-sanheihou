@@ -115,6 +115,45 @@ nav.units a.now{background:var(--main);color:#fff}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <style>
+.vf{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-size:.86em;margin:0 .12em}
+.vf>span{display:block;padding:0 .18em}
+.vf>span:first-child{border-bottom:1.4px solid currentColor}
+</style>
+<script>
+/* 横書きの分数 → 縦型の分数（表示だけ） */
+window.VF=(function(){
+  const U={'½':['1','2'],'⅓':['1','3'],'⅔':['2','3'],'¼':['1','4'],'¾':['3','4']};
+  const NUM='\\d+(?:\\.\\d+)?(?:√\\d+)?|√\\d+';
+  const SL='（('+NUM+')\\/(\\d+|√\\d+)）|('+NUM+')\\/(\\d+|√\\d+)(?![\\d])|([½⅓⅔¼¾])';
+  const RE=new RegExp('(?<![\\w.\\/])(?:'+SL+')','g');
+  const RE2=new RegExp('(?<![\\w.\\/])(?:'+SL+')|(√?\\d+)分の(\\d*√?\\d+|[a-z])','g');
+  const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const fr=(n,d)=>'<span class="vf"><span>'+esc(n)+'</span><span>'+esc(d)+'</span></span>';
+  function pick(m){
+    if(m[1])return[m[1],m[2]]; if(m[3])return[m[3],m[4]]; if(m[5])return U[m[5]]; return[m[7],m[6]];
+  }
+  function tok(t){const o=[];let i=0,m;RE2.lastIndex=0;
+    while((m=RE2.exec(t))){for(const c of t.slice(i,m.index))o.push(esc(c));const p=pick(m);o.push(fr(p[0],p[1]));i=RE2.lastIndex;}
+    for(const c of t.slice(i))o.push(esc(c));return o;}
+  function part(t,p){const T=tok(t),n=Math.round(T.length*p);return T.slice(0,n).join('')+'<span class="rest">'+T.slice(n).join('')+'</span>';}
+  const SKIP='script,style,svg,textarea,input,select,.katex,.vx,.vf,code,.bd,.dots,#prog,.prog,.score,nav';
+  function conv(root){
+    const w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT);const L=[];let n;
+    while((n=w.nextNode())){RE.lastIndex=0;if(RE.test(n.nodeValue)&&!(n.parentElement&&n.parentElement.closest(SKIP)))L.push(n);}
+    L.forEach(n=>{const t=n.nodeValue;let h='',i=0,m;RE.lastIndex=0;
+      while((m=RE.exec(t))){h+=esc(t.slice(i,m.index));const p=pick(m);h+=fr(p[0],p[1]);i=RE.lastIndex;}
+      h+=esc(t.slice(i));const s=document.createElement('span');s.innerHTML=h;const f=document.createDocumentFragment();
+      while(s.firstChild)f.appendChild(s.firstChild);n.parentNode.replaceChild(f,n);});
+  }
+  let sch=0;
+  function start(){conv(document.body);
+    new MutationObserver(()=>{if(sch)return;sch=1;requestAnimationFrame(()=>{sch=0;conv(document.body);});})
+      .observe(document.body,{childList:true,subtree:true,characterData:true});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+  return{tok,part,conv,fr};
+})();
+</script>
+<style>
 .vx{margin:8px 0 10px;border:2px solid #f5a3c7;border-radius:16px;background:linear-gradient(135deg,#fff0f6,#fff9db);padding:10px 12px;position:relative}
 .vx .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .vx .ava{width:40px;height:40px;border-radius:50%;background:#e64980;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:11.5px;letter-spacing:-.05em;flex:0 0 auto;box-shadow:0 2px 0 #a61e4d}
@@ -291,8 +330,8 @@ function p1Steps(){ return [
   f:'<span class="ln">大きな正方形の1辺 ＝ <span class="hi"><i class="v">a</i> ＋ <i class="v">b</i></span></span>'},
  {t:'真ん中にできたすき間の形を調べます。4辺は、どれも三角形の斜辺なので、<b>すべて <i class="v">c</i></b> です。角は、<span class="dotA">●</span> と <span class="dotB">○</span> が三角形の2つの鋭角で、その和は 90°（直角三角形の内角の和が 180°だから）。一直線は 180°なので、真ん中の角は 180° − 90° ＝ <b>90°</b>。4辺が等しく、4つの角がすべて直角なので、真ん中は<b>1辺が <i class="v">c</i> の正方形</b>です。',
   f:'<span class="ln"><span class="dotA">●</span> ＋ <span class="dotB">○</span> ＝ 90°　より</span><span class="ln">真ん中の角 ＝ 180° − 90° ＝ <span class="hi">90°</span></span>'},
- {t:'大きな正方形の面積を、<b>2通りの方法</b>で表します。<br>① 1辺が <i class="v">a</i>＋<i class="v">b</i> の正方形として。<br>② 真ん中の正方形（面積 <i class="v">c</i>²）と、三角形4枚（1枚の面積は ½<i class="v">ab</i>）の合計として。',
-  f:'<span class="ln">①　(<i class="v">a</i>＋<i class="v">b</i>)²</span><span class="ln">②　<i class="v">c</i>² ＋ 4 × ½<i class="v">ab</i> ＝ <i class="v">c</i>² ＋ 2<i class="v">ab</i></span>'},
+ {t:'大きな正方形の面積を、<b>2通りの方法</b>で表します。<br>① 1辺が <i class="v">a</i>＋<i class="v">b</i> の正方形として。<br>② 真ん中の正方形（面積 <i class="v">c</i>²）と、三角形4枚（1枚の面積は <span class="vf"><span>1</span><span>2</span></span><i class="v">ab</i>）の合計として。',
+  f:'<span class="ln">①　(<i class="v">a</i>＋<i class="v">b</i>)²</span><span class="ln">②　<i class="v">c</i>² ＋ 4 × <span class="vf"><span>1</span><span>2</span></span><i class="v">ab</i> ＝ <i class="v">c</i>² ＋ 2<i class="v">ab</i></span>'},
  {t:'①と②は同じ大きな正方形の面積なので、等号で結べます。左辺 (<i class="v">a</i>＋<i class="v">b</i>)² を展開すると、図のように、<i class="v">a</i>² の正方形、<i class="v">b</i>² の正方形、<i class="v">ab</i> の長方形2つに分けられるので、<i class="v">a</i>²＋2<i class="v">ab</i>＋<i class="v">b</i>² となります。',
   f:'<span class="ln">(<i class="v">a</i>＋<i class="v">b</i>)² ＝ <i class="v">c</i>² ＋ 2<i class="v">ab</i></span><span class="ln"><i class="v">a</i>² ＋ 2<i class="v">ab</i> ＋ <i class="v">b</i>² ＝ <i class="v">c</i>² ＋ 2<i class="v">ab</i></span>'},
  {t:'両辺から、同じ 2<i class="v">ab</i> をひきます（図では、三角形4枚分をとりのぞくイメージです）。すると、<i class="v">c</i>² と <i class="v">a</i>²＋<i class="v">b</i>² だけが残ります。<br>これで、<b>どんな直角三角形でも</b> <i class="v">c</i>² ＝ <i class="v">a</i>² ＋ <i class="v">b</i>² が成り立つことが証明できました。',
@@ -359,7 +398,7 @@ function drawP1(step){
   }
   if(step===3){
     o+=txt(v,s/2,s/2,'c²','lab big');
-    T.forEach(t=>{const cx=(t[0][0]+t[1][0]+t[2][0])/3, cy=(t[0][1]+t[1][1]+t[2][1])/3; o+=txt(v,cx,cy,'½ab','lab s');});
+    T.forEach(t=>{const cx=(t[0][0]+t[1][0]+t[2][0])/3, cy=(t[0][1]+t[1][1]+t[2][1])/3; {const P=v.p(cx,cy);o+=`<text class="lab s" x="${P[0]-10}" y="${P[1]-9}">1</text><line x1="${P[0]-17}" y1="${P[1]}" x2="${P[0]-3}" y2="${P[1]}" stroke="#26323f" stroke-width="1.4"/><text class="lab s" x="${P[0]-10}" y="${P[1]+10}">2</text><text class="lab s" x="${P[0]+10}" y="${P[1]}">ab</text>`;}});
   }
   if(step===5){
     o+=txt(v,s/2,s/2,'c²','lab big');
@@ -390,7 +429,7 @@ function attach(card,STEPS){
   const showSteps=n=>{const rs=card.querySelector('[data-a=reset],#p1-reset'),nx=card.querySelector('[data-a=next],#p1-next');if(!rs||!nx)return;rs.click();for(let i=0;i<n;i++)nx.click();};
   function stateTo(k){for(let i=k;i>=0;i--){const m=/^s(\d+)/.exec(STEPS[i].act);if(m){showSteps(+m[1]);return;}}showSteps(0);}
   const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-  function show(k,part){const t=STEPS[k].sub,n=Math.round(t.length*part);bub.innerHTML=`${esc(t.slice(0,n))}<span class="rest">${esc(t.slice(n))}</span>`;}
+  function show(k,part){bub.innerHTML=VF.part(STEPS[k].sub,part);}
   function go(k,auto){
     if(k<0||k>=STEPS.length)return;
     cur=k;box.classList.add('open');dots.forEach((d,i)=>d.classList.toggle('on',i===k));
