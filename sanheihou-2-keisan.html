@@ -104,7 +104,29 @@ svg .semi{fill:rgba(255,150,40,.42);stroke:#d9822b;stroke-width:2.2;stroke-linej
 .pn a{flex:1;text-align:center;text-decoration:none;background:#1f6fb2;color:#fff;border-radius:10px;padding:12px 8px;font-weight:700}
 .pn a.prev{background:#fff;color:#1f6fb2;border:2px solid #1f6fb2}
 .pn span{flex:1}
-</style></head><body>
+</style><style>
+.vx{margin:8px 0 10px;border:2px solid #f5a3c7;border-radius:16px;background:linear-gradient(135deg,#fff0f6,#fff9db);padding:10px 12px;position:relative}
+.vx .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vx .ava{width:40px;height:40px;border-radius:50%;background:#e64980;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:11.5px;letter-spacing:-.05em;flex:0 0 auto;box-shadow:0 2px 0 #a61e4d}
+.vx.play .ava{animation:vxbob .5s ease-in-out infinite alternate}
+@keyframes vxbob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+.vx .ttl{font-weight:700;color:#a61e4d;font-size:15px}
+.vx button{font:inherit;font-size:14px;border:none;border-radius:999px;padding:5px 12px;cursor:pointer;background:#e64980;color:#fff;box-shadow:0 2px 0 #a61e4d}
+.vx button.g{background:#fff;color:#a61e4d;border:1px solid #f5a3c7;box-shadow:none}
+.vx button:active{transform:translateY(2px);box-shadow:none}
+.vx .vdots{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.vx .vdots i{width:9px;height:9px;border-radius:50%;background:#fcc2d7;cursor:pointer}
+.vx .vdots i.on{background:#e64980;transform:scale(1.3)}
+.vx .bub{display:none;margin-top:8px;background:#fff;border-radius:12px;padding:8px 12px;border:1px solid #fcc2d7;font-size:15.5px;line-height:1.8;min-height:3.6em}
+.vx.open .bub{display:block}
+.vx .bub.pop{animation:vxpop .35s cubic-bezier(.3,1.6,.6,1)}
+@keyframes vxpop{from{transform:scale(.85);opacity:.2}to{transform:scale(1);opacity:1}}
+.vx .bub .rest{color:#c9ced6}
+.vx .bar{height:4px;background:#fcc2d7;border-radius:2px;margin-top:6px;overflow:hidden}
+.vx .bar b{display:block;height:100%;width:0;background:#e64980}
+.vx .cr{font-size:11px;color:#868e96;text-align:right;margin-top:4px}
+</style>
+</head><body>
 <script>/* ===== 江原予備校 GAMBA 三平方の定理 共通部品 ===== */
 const $ = id => document.getElementById(id);
 const UNITS = [
@@ -356,4 +378,52 @@ const UNIT={file:'sanheihou-2-keisan.html',title:'② 三平方の定理の計�
 ]};
 
 window.addEventListener('load',()=>buildPage(UNIT));
-</script></body></html>
+</script><script>
+(function(){
+const VX=[{"u":2,"i":0,"s":[{"act":"s0","sub":"例題1です。直角三角形で、xの長さを求めます。","a":"p2-0-0.mp3"},{"act":"s0","sub":"まず斜辺を見つけます。斜辺は、直角のマークの向かい側にある、いちばん長い辺です。この図では、xが斜辺です。","a":"p2-0-1.mp3"},{"act":"s1","sub":"三平方の定理は、斜辺の2乗が、ほかの2辺の2乗の和に等しいという定理です。だから、x²＝3²＋4²という式になります。","a":"p2-0-2.mp3"},{"act":"s2","sub":"右側を計算すると、9＋16で25です。","a":"p2-0-3.mp3"},{"act":"s3","sub":"xは長さなので、0より大きい数です。2乗して25になる正の数は5なので、答えは5cmです。","a":"p2-0-4.mp3"}]},{"u":2,"i":1,"s":[{"act":"s0","sub":"例題2です。今度は、求めるxが斜辺ではありません。","a":"p2-1-0.mp3"},{"act":"s0","sub":"直角の向かい側にあるのは13cmの辺です。だから斜辺は13cmで、xは直角をはさむ辺です。","a":"p2-1-1.mp3"},{"act":"s1","sub":"斜辺の13の2乗が、12の2乗とxの2乗の和に等しいので、12²＋x²＝13²です。斜辺を右側にひとつだけ置くと、まちがえにくくなります。","a":"p2-1-2.mp3"},{"act":"s2","sub":"12²を右側に移項すると、x²＝169−144で、25になります。","a":"p2-1-3.mp3"},{"act":"s3","sub":"xは0より大きいので、xは5、答えは5cmです。","a":"p2-1-4.mp3"}]},{"u":2,"i":2,"s":[{"act":"s0","sub":"例題3です。斜辺はxで、直角をはさむ2辺は3と2です。だから、x²＝3²＋2²です。","a":"p2-2-0.mp3"},{"act":"s1","sub":"計算すると、9＋4で13です。","a":"p2-2-1.mp3"},{"act":"s2","sub":"13は、整数を2乗した数ではありません。このようなときは、ルートを使って、x＝√13と答えます。答えは√13cmです。","a":"p2-2-2.mp3"}]},{"u":2,"i":3,"s":[{"act":"s0","sub":"例題4です。斜辺はxで、直角をはさむ2辺は4と2です。x²＝4²＋2²です。","a":"p2-3-0.mp3"},{"act":"s1","sub":"計算すると、16＋4で20です。","a":"p2-3-1.mp3"},{"act":"s2","sub":"x＝√20ですが、ルートの中はできるだけ小さくします。20は4×5で、4は2の2乗なので、ルートの外に2として出せます。答えは2√5cmです。","a":"p2-3-2.mp3"}]}];
+function attach(card,STEPS){
+  if(card._vxa)return;card._vxa=1;
+  const box=document.createElement('div');box.className='vx';
+  box.innerHTML=`<div class="top"><div class="ava">めたん</div><span class="ttl">音声で解説（例題）</span>
+  <button data-p>▶ 解説を聞く</button><button class="g" data-b>◀ 前</button><button class="g" data-n>次 ▶</button>
+  <span class="vdots">${STEPS.map((_,i)=>`<i data-i="${i}"></i>`).join('')}</span></div>
+  <div class="bub"></div><div class="bar"><b></b></div><div class="cr">VOICEVOX:四国めたん</div>`;
+  const ins=card.querySelector(card.id==='s3'?'.lead':'.exq');ins.after(box);
+  const au=new Audio();au.preload='none';
+  const bub=box.querySelector('.bub'),bar=box.querySelector('.bar b'),pb=box.querySelector('[data-p]');
+  const dots=[...box.querySelectorAll(".vdots i")];
+  let cur=-1,playing=false;
+  const showSteps=n=>{const rs=card.querySelector('[data-a=reset],#p1-reset'),nx=card.querySelector('[data-a=next],#p1-next');if(!rs||!nx)return;rs.click();for(let i=0;i<n;i++)nx.click();};
+  function stateTo(k){for(let i=k;i>=0;i--){const m=/^s(\d+)/.exec(STEPS[i].act);if(m){showSteps(+m[1]);return;}}showSteps(0);}
+  const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  function show(k,part){const t=STEPS[k].sub,n=Math.round(t.length*part);bub.innerHTML=`${esc(t.slice(0,n))}<span class="rest">${esc(t.slice(n))}</span>`;}
+  function go(k,auto){
+    if(k<0||k>=STEPS.length)return;
+    cur=k;box.classList.add('open');dots.forEach((d,i)=>d.classList.toggle('on',i===k));
+    stateTo(k);bub.classList.remove('pop');void bub.offsetWidth;bub.classList.add('pop');
+    show(k,0);bar.style.width='0';
+    au.src='voice/'+STEPS[k].a;if(STEPS[k+1]){const n=new Audio();n.preload='auto';n.src='voice/'+STEPS[k+1].a;}
+    if(auto){au.play().then(()=>{playing=true;box.classList.add('play');pb.textContent='⏸ 一時停止';}).catch(()=>{show(k,1);});}
+    else show(k,1);
+  }
+  au.addEventListener('timeupdate',()=>{if(!au.duration)return;const r=au.currentTime/au.duration;bar.style.width=(r*100)+'%';show(cur,Math.min(1,r*1.08));});
+  au.addEventListener('ended',()=>{show(cur,1);bar.style.width='100%';
+    if(cur<STEPS.length-1)setTimeout(()=>{if(playing)go(cur+1,true);},600);
+    else{playing=false;box.classList.remove('play');pb.textContent='▶ もう一度聞く';
+      setTimeout(()=>{bub.innerHTML+='<br><b style="color:#a61e4d">→ 下の練習問題を、同じ考え方で解いてみましょう。</b>';},1200);}});
+  pb.addEventListener('click',()=>{
+    if(playing){au.pause();playing=false;box.classList.remove('play');pb.textContent='▶ つづきを聞く';return;}
+    if(cur<0||(au.ended&&cur===STEPS.length-1)){go(0,true);return;}
+    au.play().then(()=>{playing=true;box.classList.add('play');pb.textContent='⏸ 一時停止';}).catch(()=>{});
+  });
+  box.querySelector('[data-b]').addEventListener('click',()=>go(Math.max(0,cur-1),playing));
+  box.querySelector('[data-n]').addEventListener('click',()=>go(Math.min(STEPS.length-1,cur+1),playing));
+  dots.forEach(d=>d.addEventListener('click',()=>go(+d.dataset.i,playing)));
+}
+function run(){const exs=document.querySelectorAll('.ex');
+VX.forEach(it=>{const c=it.u===1?document.getElementById('s3'):exs[it.i];
+  if(c&&(c.querySelector('.exq')||c.id==='s3'))attach(c,it.s);else console.warn('vx: not found',it.u,it.i);});}
+if(document.readyState==='complete')run();else window.addEventListener('load',()=>setTimeout(run,50));
+})();
+</script>
+</body></html>
